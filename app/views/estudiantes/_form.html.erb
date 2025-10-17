@@ -1,9 +1,9 @@
-<%= form_with(model: estudiante) do |form| %>
+<%= form_with(model: estudiante, class: "contents") do |form| %>
   <% if estudiante.errors.any? %>
-    <div style="color: red">
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
       <h2><%= pluralize(estudiante.errors.count, "error") %> prohibited this estudiante from being saved:</h2>
 
-      <ul>
+      <ul class="list-disc ml-6">
         <% estudiante.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,27 +11,27 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :nombres, style: "display: block" %>
-    <%= form.text_field :nombres %>
+  <div class="my-5">
+    <%= form.label :nombres %>
+    <%= form.text_field :nombres, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": estudiante.errors[:nombres].none?, "border-red-400 focus:outline-red-600": estudiante.errors[:nombres].any?}] %>
   </div>
 
-  <div>
-    <%= form.label :apellidos, style: "display: block" %>
-    <%= form.text_field :apellidos %>
+  <div class="my-5">
+    <%= form.label :apellidos %>
+    <%= form.text_field :apellidos, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": estudiante.errors[:apellidos].none?, "border-red-400 focus:outline-red-600": estudiante.errors[:apellidos].any?}] %>
   </div>
 
-  <div>
-    <%= form.label :carrera, style: "display: block" %>
-    <%= form.text_field :carrera %>
+  <div class="my-5">
+    <%= form.label :carrera %>
+    <%= form.text_field :carrera, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": estudiante.errors[:carrera].none?, "border-red-400 focus:outline-red-600": estudiante.errors[:carrera].any?}] %>
   </div>
 
-  <div>
-    <%= form.label :carnet, style: "display: block" %>
-    <%= form.text_field :carnet %>
+  <div class="my-5">
+    <%= form.label :carnet %>
+    <%= form.text_field :carnet, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": estudiante.errors[:carnet].none?, "border-red-400 focus:outline-red-600": estudiante.errors[:carnet].any?}] %>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
   </div>
 <% end %>
